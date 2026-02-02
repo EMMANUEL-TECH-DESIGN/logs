@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="stylesheet/styles.css">
+    <script src="javascript/script.js" defer></script>
+
+</head>
+<body>
+    <header>
+        <div class="nav-controls">
+            <button class="nav-btn" id="backBtn" title="Go back (Left Arrow)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="progress-bar" id="progressBar">
+                <div class="step active" data-step="1"></div>
+                <div class="step" data-step="2"></div>
+                <div class="step" data-step="3"></div>
+                <div class="step" data-step="4"></div>
+                <div class="step" data-step="5"></div>
+                <div class="step" data-step="6"></div>
+                <div class="step" data-step="7"></div>
+            </div>
+            <button class="nav-btn" id="forwardBtn" title="Go forward (Right Arrow)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="nav-instruction">Use ← → keys</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Page 1: Terms and Sign Up -->
+        <div class="card" id="page1">
+            <h1>To sign up, read and agree to our terms</h1>
+            <div class="subtitle">Key points that you should know</div>
+            <p class="subtitle">By selecting Sign up, you agree to our <a href="#" class="privacy-link">Terms</a>. Learn how we collect, use and share your data in our <a href="#" class="privacy-link">Privacy Policy</a> and how we use cookies and similar technology in our <a href="#" class="privacy-link">Cookies Policy</a>.</p>
+            
+            <button class="btn-primary" id="signUpBtn">Sign Up</button>
+        </div>
+        
+        <!-- Page 2: Email or Mobile -->
+        <div class="card hidden" id="page2">
+            <h1>What's your email address?</h1>
+            <div class="subtitle">Enter the email address at which you can be contacted.</div>
+            
+            <div class="divider"></div>
+            
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email address">
+                <div class="error" id="emailError">Please enter a valid email address</div>
+            </div>
+            
+            <div class="subtitle">You'll also receive emails from us and can opt out at any time. <a href="#" class="privacy-link">Learn more</a></div>
+            
+            <div class="divider"></div>
+            
+            <button class="btn-primary" id="nextFromEmail">Next</button>
+            
+            <a class="link" id="useMobileLink">Sign up with mobile number</a>
+        </div>
+        
+        <!-- Page 3: Mobile Number -->
+        <div class="card hidden" id="page3">
+            <h1>What's your mobile number?</h1>
+            <div class="subtitle">Enter the mobile number on which you can be contacted.</div>
+            
+            <div class="divider"></div>
+            
+            <div class="form-group">
+                <input type="tel" id="mobile" placeholder="Mobile number">
+                <div class="error" id="mobileError">Please enter a valid mobile number</div>
+            </div>
+            
+            <div class="subtitle">You may receive WhatsApp and SMS notifications from us. <a href="#" class="privacy-link">Learn more</a></div>
+            
+            <div class="divider"></div>
+            
+            <button class="btn-primary" id="nextFromMobile">Next</button>
+            
+            <a class="link" id="useEmailLink">Sign up with email address</a>
+        </div>
+        
+        <!-- Page 4: Password -->
+        <div class="card hidden" id="page4">
+            <h1>Create a password</h1>
+            <div class="subtitle">Create a password with at least six letters or numbers. It should be something that others can't guess.</div>
+            
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Password">
+                <div class="error" id="passwordError">Password must be at least 6 characters</div>
+            </div>
+            
+            <button class="btn-primary" id="nextFromPassword">Next</button>
+            
+            <a class="link" id="findAccountLink">Find my account</a>
+        </div>
+        
+        <!-- Page 5: Name -->
+        <div class="card hidden" id="page5">
+            <h1>What's your name?</h1>
+            <div class="subtitle">Enter the name you use in real life.</div>
+            
+            <div class="name-inputs">
+                <div class="form-group">
+                    <input type="text" id="firstName" placeholder="First name">
+                    <div class="error" id="firstNameError">Please enter your first name</div>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="lastName" placeholder="Surname">
+                    <div class="error" id="lastNameError">Please enter your last name</div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" id="nextFromName">Next</button>
+        </div>
+        
+        <!-- Page 6: Date of Birth -->
+        <div class="card hidden" id="page6">
+            <h1>What's your date of birth?</h1>
+            <div class="subtitle">Choose your date of birth.. <a href="#" class="privacy-link"></a></div>
+            
+            <div class="divider"></div>
+            
+            <div class="form-group">
+                <div class="birthday-inputs">
+                    <select id="birthMonth">
+                        <option value="">Month</option>
+                        <option value="01">Jan</option>
+                        <option value="02">Feb</option>
+                        <option value="03">Mar</option>
+                        <option value="04">Apr</option>
+                        <option value="05">May</option>
+                        <option value="06">Jun</option>
+                        <option value="07">Jul</option>
+                        <option value="08">Aug</option>
+                        <option value="09">Sep</option>
+                        <option value="10">Oct</option>
+                        <option value="11">Nov</option>
+                        <option value="12">Dec</option>
+                    </select>
+                    
+                    <select id="birthDay">
+                        <option value="">Day</option>
+                        <!-- Days will be populated by JavaScript -->
+                    </select>
+                    
+                    <select id="birthYear">
+                        <option value="">Year</option>
+                        <!-- Years will be populated by JavaScript -->
+                    </select>
+                </div>
+                <div class="error" id="dobError">Please enter a valid date of birth</div>
+                <div class="age-warning" id="ageWarning">You must be at least 18 years old to sign up.</div>
+                <div class="birthday-note">Date of birth: <span id="ageDisplay">Select your date of birth</span></div>
+            </div>
+            
+            <button class="btn-primary" id="nextFromDOB">Next</button>
+            </div>
+        
+        <!-- Page 7: Gender -->
+        <div class="card hidden" id="page7">
+            <h1>What's your gender?</h1>
+            <div class="subtitle"></div>
+            
+            <div class="gender-options">
+                <label class="gender-option" id="femaleOption">
+                    <input type="radio" name="gender" value="female">
+                    Female
+                </label>
+                <label class="gender-option" id="maleOption">
+                    <input type="radio" name="gender" value="male">
+                    Male
+                </label>
+                <label class="gender-option" id="moreOption">
+                    <input type="radio" name="gender" value="more">
+                    More options
+                </label>
+            </div>
+            
+            <div class="subtitle" style="text-align: left; margin-top: 10px;">Select "More options" to choose another gender or if you'd rather not say.</div>
+            
+            <button class="btn-primary" id="nextFromGender">Next</button>
+        </div>
+        
+        <!-- Page 8: Save Login Info -->
+        <div class="card hidden" id="page8">
+            <h1>Save your login info?</h1>
+            
+            <div class="login-info">
+                <p>We'll save the login info for <span class="login-name" id="displayName"></span>, so you won't need to enter it next time you log in.</p>
+            </div>
+            
+            <div class="save-options">
+                <button class="btn-save primary" id="saveBtn">Save</button>
+                <button class="btn-save" id="notNowBtn">Not now</button>
+            </div>
+            
+            <a class="link" id="findAccountLink2">Find my account</a>
+            
+            </div>
+    </div>
+    <div class="nawa">
+        <h6>Already have an Account? <a href="index.html">Sign In</a></h6>
+    </div>
+    
+    <footer>
+        <p> &copy; 2026 | Use ← → arrow keys to navigate between steps</p>
+    </footer>
+
+</body>
+</html>
